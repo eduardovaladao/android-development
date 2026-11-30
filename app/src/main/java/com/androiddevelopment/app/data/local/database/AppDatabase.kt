@@ -13,7 +13,7 @@ import com.androiddevelopment.app.data.local.entity.*
                 CategoryEntity::class,
                 DecisionResultEntity::class
         ],
-        version = 1,
+        version = 2,
         exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {

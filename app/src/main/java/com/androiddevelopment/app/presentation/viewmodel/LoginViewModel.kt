@@ -39,8 +39,8 @@ class LoginViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.value = VisitorUserUiState.Loading
-            val visitorUser = getVisitorUserUseCase(nickname)
             try {
+                val visitorUser = getVisitorUserUseCase(nickname)
                 _uiState.value = VisitorUserUiState.Success(visitorUser)
             } catch(e: Exception) {
                 _uiState.value = VisitorUserUiState.Error(e.localizedMessage ?: "Erro desconhecido.")

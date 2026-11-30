@@ -10,15 +10,14 @@ import com.androiddevelopment.app.data.local.entity.DecisionResultEntity
 
 @Dao
 interface DecisionResultDao {
-    // Gereado pelo Android Studio Built-in Agent
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(decisionResultEntity: DecisionResultEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(decisionResults: List<DecisionResultEntity>)
 
-    // @Update
-    // suspend fun update(decisionResultEntity: DecisionResultEntity)
+    @Update
+    suspend fun update(decisionResultEntity: DecisionResultEntity)
 
     @Delete
     suspend fun delete(decisionResultEntity: DecisionResultEntity)
@@ -32,6 +31,6 @@ interface DecisionResultDao {
     @Query("SELECT * FROM decision_result WHERE id = :id")
     suspend fun getById(id: Int): DecisionResultEntity?
 
-    @Query("SELECT * FROM decision_result WHERE id_visitor = :visitorId")
-    suspend fun getByVisitorId(visitorId: Int): DecisionResultEntity?
+    @Query("SELECT * FROM decision_result WHERE id_visitor = :visitorId ORDER BY rankPosition ASC")
+    suspend fun getByVisitorId(visitorId: Int): List<DecisionResultEntity>
 }
