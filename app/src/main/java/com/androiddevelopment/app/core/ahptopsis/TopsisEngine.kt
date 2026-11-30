@@ -1,6 +1,7 @@
 
 package com.androiddevelopment.app.core.ahptopsis
 
+import com.androiddevelopment.app.domain.model.VisitorUser
 import com.androiddevelopment.app.domain.model.Product
 import com.androiddevelopment.app.domain.model.Criterion
 import com.androiddevelopment.app.domain.model.TipoCriterio
@@ -14,7 +15,8 @@ class TopsisEngine {
     fun calcularRanking(
         produtos: List<Product>,
         criterios: List<Criterion>,
-        pesos: DoubleArray
+        pesos: DoubleArray,
+        visitorUser: VisitorUser
     ): List<DecisionResult> {
 
         require(produtos.isNotEmpty()) {
@@ -41,7 +43,7 @@ class TopsisEngine {
             DoubleArray(criterios.size) { j ->
 
                 val valor = produtos[i]
-                    .evaluations[criterios[j].id]
+                    .evaluations[criterios[j].id.toString()]
 
                 require(valor != null && valor.isFinite()) {
                     "Avaliação inválida ou não encontrada."
@@ -87,6 +89,8 @@ class TopsisEngine {
             }
 
             DecisionResult(
+                id = 0,
+                visitorUser = visitorUser,
                 product = produto,
                 distanceToIdeal = dPositiva,
                 distanceToAntiIdeal = dNegativa,
