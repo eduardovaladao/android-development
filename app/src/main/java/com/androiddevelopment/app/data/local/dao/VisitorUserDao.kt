@@ -20,5 +20,9 @@ interface VisitorUserDao {
     @Query("SELECT * FROM visitor_user WHERE nickname = :nickname")
     suspend fun getByNickname(nickname: String): VisitorUserEntity?
 
+    // Recuperar visitante pelo ID
+    @Query("SELECT * FROM visitor_user WHERE id = :id")
+    suspend fun getById(id: Int): VisitorUserEntity?
+
 // use `@Query("select blá, blá, blá... ")` quando for criar uma consulta personalizada
 }
