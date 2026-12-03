@@ -40,7 +40,6 @@ fun BonusTheme(
 ) {
     MaterialTheme(
         colorScheme = BonusDarkColorScheme,
-        typography = BonusTypography,
         shapes = BonusShapes,
         content = content
     )

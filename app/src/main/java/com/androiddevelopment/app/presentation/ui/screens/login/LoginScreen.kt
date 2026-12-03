@@ -1,13 +1,10 @@
 package com.androiddevelopment.app.ui.screens.login
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -30,35 +27,39 @@ import com.androiddevelopment.app.presentation.viewmodel.VisitorUserUiState
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
-    viewModel: LoginViewModel
+    viewModel: LoginViewModel,
+    onContinue: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    var nickname by rememberSaveable() { mutableStateOf("") }
-    var boxContent by rememberSaveable() { mutableStateOf("") }
+    var nickname by rememberSaveable { mutableStateOf("") }
+    var hasSubmittedNickname by rememberSaveable { mutableStateOf(false) }
+    val visibleUiState = if (hasSubmittedNickname || uiState == VisitorUserUiState.Loading) {
+        uiState
+    } else {
+        VisitorUserUiState.Idle
+    }
 
     LoginContent(
         modifier = modifier,
-        uiState = uiState,
+        uiState = visibleUiState,
         nickname = nickname,
-        onNicknameChange = { nickname = it },
+        onNicknameChange = {
+            nickname = it
+            hasSubmittedNickname = false
+        },
         onFetch = {
-            try {
-                // teste, mudar
-                viewModel.loadVisitor(nickname)
-                boxContent = uiState.toString()
-            } catch (e: Exception) {
-                boxContent = e.localizedMessage ?: "Erro! Tente novamente."
-            }
+            hasSubmittedNickname = true
+            viewModel.loadVisitor(nickname)
         },
         onSignIn = {
-            try {
-                viewModel.signInVisitor(VisitorUser(id = 0, nickname = nickname))
-                boxContent = uiState.toString()
-            } catch (e: Exception) {
-                boxContent = e.localizedMessage ?: "Erro! Tente novamente."
+            hasSubmittedNickname = true
+            viewModel.signInVisitor(VisitorUser(id = 0, nickname = nickname))
+        },
+        onContinue = {
+            if (hasSubmittedNickname) {
+                onContinue()
             }
         },
-        boxContent = boxContent
     )
 }
 
@@ -70,7 +71,7 @@ fun LoginContent(
     onNicknameChange: (String) -> Unit,
     onFetch: () -> Unit,
     onSignIn: () -> Unit,
-    boxContent: String
+    onContinue: () -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -79,23 +80,14 @@ fun LoginContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Login Teste", style = MaterialTheme.typography.titleLarge)
+        Text("Entrar como visitante", style = MaterialTheme.typography.titleLarge)
 
         TextField(
             modifier = Modifier.width(200.dp),
             value = nickname,
             onValueChange = onNicknameChange,
-            label = { Text("goku vs. batman") },
+            label = { Text("Apelido") },
         )
-
-        Spacer(modifier = Modifier.height(50.dp))
-
-        Box(
-            modifier = Modifier.width(200.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(boxContent)
-        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -103,36 +95,46 @@ fun LoginContent(
         ) {
             Button(
                 onClick = onFetch,
+                enabled = uiState != VisitorUserUiState.Loading,
             ) {
                 Text("Buscar")
             }
 
             Button(
                 onClick = onSignIn,
+                enabled = uiState != VisitorUserUiState.Loading,
             ) {
                 Text("Cadastrar")
             }
 
-            Spacer(modifier = Modifier.height(50.dp))
+        }
 
-            when (uiState) {
-                is VisitorUserUiState.Success -> {
-                    val visitor = uiState.visitorUser
-                    Text("Usuário encontrado! ID = ${visitor?.id}, NICKNAME = ${visitor?.nickname}")
+        when (uiState) {
+            is VisitorUserUiState.Success -> {
+                val visitor = uiState.visitorUser
+                if (visitor == null) {
+                    Text("Visitante não encontrado.")
+                } else {
+                    Text("Confira o apelido: ${visitor.nickname}")
+                    Button(onClick = onContinue) {
+                        Text("Continuar")
+                    }
                 }
+            }
 
-                is VisitorUserUiState.Error -> {
-                    Text(
-                        text = uiState.message,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-                is VisitorUserUiState.Idle -> {
-                    Text("Digite o apelido para buscar ou cadastrar")
-                }
-                is VisitorUserUiState.Loading -> {
-                    Text("Carregando...")
-                }
+            is VisitorUserUiState.Error -> {
+                Text(
+                    text = uiState.message,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+
+            is VisitorUserUiState.Idle -> {
+                Text("Digite o apelido para buscar ou cadastrar")
+            }
+
+            is VisitorUserUiState.Loading -> {
+                Text("Carregando...")
             }
         }
     }
