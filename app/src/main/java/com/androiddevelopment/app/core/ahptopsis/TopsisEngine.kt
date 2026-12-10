@@ -150,8 +150,9 @@ class TopsisEngine {
 
             val maior = coluna.maxOrNull()!!
             val menor = coluna.minOrNull()!!
+            val isBenefit = criterios[j].type.equals("BENEFIT", ignoreCase = true)
 
-            if (criterios[j].type == TipoCriterio.BENEFICIO) {
+            if (isBenefit) {
 
                 idealPositiva[j] = maior
                 idealNegativa[j] = menor

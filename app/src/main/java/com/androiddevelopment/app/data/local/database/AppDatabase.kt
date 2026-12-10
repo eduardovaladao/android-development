@@ -14,7 +14,7 @@ import com.androiddevelopment.app.data.local.entity.*
                 DecisionResultEntity::class
         ],
         version = 2,
-        exportSchema = true
+        exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun visitorUserDao() : VisitorUserDao

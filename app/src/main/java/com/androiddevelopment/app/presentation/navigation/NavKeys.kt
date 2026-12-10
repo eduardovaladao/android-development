@@ -11,11 +11,9 @@ data object LoginKey : NavKey
 data object HomeKey : NavKey
 
 @Serializable
-data class ProductListKey(val categoryId: Int) : NavKey
-
+data class ProductListKey(val categoryId: String) : NavKey
 @Serializable
-data class ProductDetailKey(val categoryId: Int, val productId: Int) : NavKey
-
+data class ProductDetailKey(val categoryId: String, val productId: String) : NavKey
 @Serializable
 data object EntryKey : NavKey
 
@@ -29,4 +27,4 @@ data object SettingsKey : NavKey
 enum class EvaluationStep { Criteria, Values, Review, Ranking }
 
 @Serializable
-data class EvaluationKey(val categoryId: Int, val step: EvaluationStep) : NavKey
+data class EvaluationKey(val categoryId: String, val step: EvaluationStep) : NavKey
