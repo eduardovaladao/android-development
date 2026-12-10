@@ -8,16 +8,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.androiddevelopment.app.presentation.ui.catalog.CatalogCategory
 import com.androiddevelopment.app.presentation.ui.screens.CatalogCard
 import com.androiddevelopment.app.presentation.ui.screens.CatalogHeader
 import com.androiddevelopment.app.presentation.ui.screens.CatalogPage
+import com.androiddevelopment.app.domain.model.Category
+import com.androiddevelopment.app.domain.model.Product
 
 @Composable
 fun ProductListScreen(
-    category: CatalogCategory?,
+    category: Category?,
     onBack: () -> Unit,
-    onProductClick: (Int) -> Unit,
+    onProductClick: (Product) -> Unit,
     onCompare: () -> Unit,
     error: String? = null,
 ) {
@@ -46,7 +47,7 @@ fun ProductListScreen(
                 }
                 items(category.products, key = { it.id }) { product ->
                     CatalogCard(product.name, product.model, isCategory = false) {
-                        onProductClick(product.id)
+                        onProductClick(product)
                     }
                 }
             }

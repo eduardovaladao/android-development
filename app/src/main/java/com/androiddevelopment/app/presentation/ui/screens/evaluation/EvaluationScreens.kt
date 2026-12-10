@@ -11,14 +11,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.androiddevelopment.app.presentation.ui.catalog.CatalogProduct
+import com.androiddevelopment.app.domain.model.Product
 import com.androiddevelopment.app.presentation.ui.screens.ScreenContent
 import kotlin.math.abs
 import kotlin.math.roundToInt
-
-internal data class EvaluationCriterion(val name: String, val unit: String) {
-    val label get() = if (unit.isBlank()) name else "$name ($unit)"
-}
+import com.androiddevelopment.app.domain.model.Criterion
 
 internal data class RankedProduct(
     val name: String,
@@ -37,12 +34,12 @@ internal fun validConsistency(rc: Double?) = rc != null && rc.isFinite() && rc i
 internal fun parseEvaluation(value: String): Double? =
     value.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
 
-internal fun criterionPairs(criteria: List<EvaluationCriterion>) =
+internal fun criterionPairs(criteria: List<Criterion>) =
     criteria.flatMapIndexed { i, first -> criteria.drop(i + 1).map { second -> first to second } }
 
 @Composable
 internal fun CriteriaScreen(
-    criteria: List<EvaluationCriterion>,
+    criteria: List<Criterion>,
     judgments: List<Int>,
     rc: Double?,
     demo: Boolean,
@@ -124,8 +121,8 @@ internal fun CriteriaScreen(
 
 @Composable
 internal fun ValuesScreen(
-    products: List<CatalogProduct>,
-    criteria: List<EvaluationCriterion>,
+    products: List<Product>,
+    criteria: List<Criterion>,
     values: List<String>,
     onValue: (Int, String) -> Unit,
     onFillDemo: (() -> Unit)?,
@@ -146,7 +143,7 @@ internal fun ValuesScreen(
                 val invalid = value.isNotBlank() && parseEvaluation(value) == null
                 OutlinedTextField(
                     value = value, onValueChange = { onValue(index, it) },
-                    modifier = Modifier.fillMaxWidth(), label = { Text(criterion.label) },
+                    modifier = Modifier.fillMaxWidth(), label = { Text(criterion.name) },
                     isError = invalid, singleLine = true,
                     supportingText = if (invalid) ({ Text("Informe um número não negativo.") }) else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -159,8 +156,8 @@ internal fun ValuesScreen(
 
 @Composable
 internal fun ReviewScreen(
-    products: List<CatalogProduct>,
-    criteria: List<EvaluationCriterion>,
+    products: List<Product>,
+    criteria: List<Criterion>,
     values: List<String>,
     rc: Double?,
     judgments: List<Int>,
@@ -193,7 +190,7 @@ internal fun ReviewScreen(
         Text("Matriz de decisão", style = MaterialTheme.typography.titleLarge)
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.horizontalScroll(rememberScrollState())) {
-                MatrixRow("Produto", criteria.map { it.label }, header = true)
+                MatrixRow("Produto", criteria.map { it.name }, header = true)
                 products.forEachIndexed { index, product ->
                     HorizontalDivider()
                     MatrixRow(product.name, criteria.indices.map { values.getOrNull(index * criteria.size + it).orEmpty() })

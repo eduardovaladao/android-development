@@ -6,15 +6,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import com.androiddevelopment.app.presentation.ui.catalog.CatalogCategory
 import com.androiddevelopment.app.presentation.ui.screens.CatalogCard
 import com.androiddevelopment.app.presentation.ui.screens.CatalogHeader
 import com.androiddevelopment.app.presentation.ui.screens.CatalogPage
+import com.androiddevelopment.app.domain.model.Category
 
 @Composable
 fun HomeScreen(
-    categories: List<CatalogCategory>,
-    onCategoryClick: (Int) -> Unit,
+    categories: List<Category>,
+    onCategoryClick: (String) -> Unit,
     onSettings: () -> Unit,
     demo: Boolean = false,
     error: String? = null,
