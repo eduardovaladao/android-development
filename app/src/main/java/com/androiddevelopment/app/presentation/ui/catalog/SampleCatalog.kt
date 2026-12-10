@@ -5,6 +5,7 @@ data class CatalogProduct(
     val name: String,
     val model: String,
     val manufacturer: String,
+    val photoResId: Int? = null,
 )
 
 data class CatalogCategory(

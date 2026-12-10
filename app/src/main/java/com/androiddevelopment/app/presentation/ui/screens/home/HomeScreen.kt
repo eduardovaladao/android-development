@@ -1,45 +1,46 @@
 package com.androiddevelopment.app.presentation.ui.screens.home
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.androiddevelopment.app.presentation.ui.catalog.CatalogCategory
+import com.androiddevelopment.app.presentation.ui.screens.CatalogCard
+import com.androiddevelopment.app.presentation.ui.screens.CatalogHeader
+import com.androiddevelopment.app.presentation.ui.screens.CatalogPage
 
 @Composable
 fun HomeScreen(
     categories: List<CatalogCategory>,
     onCategoryClick: (Int) -> Unit,
+    onSettings: () -> Unit,
+    demo: Boolean = false,
+    error: String? = null,
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    CatalogPage {
         item {
-            Text("Categorias", style = MaterialTheme.typography.headlineSmall)
+            Column {
+                TextButton(onClick = onSettings) { Text("Configurações") }
+                CatalogHeader("Categorias", "Escolha o tipo de produto que você quer comparar.")
+            }
         }
-        items(categories, key = { it.id }) { category ->
-            Card(
-                onClick = { onCategoryClick(category.id) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(category.name, style = MaterialTheme.typography.titleMedium)
-                    Text(category.description, style = MaterialTheme.typography.bodyMedium)
+        if (demo) {
+            item {
+                Text(
+                    "Catálogo de demonstração",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        when {
+            error != null -> item { Text(error, color = MaterialTheme.colorScheme.error) }
+            categories.isEmpty() -> item { Text("Nenhuma categoria disponível.") }
+            else -> items(categories, key = { it.id }) { category ->
+                CatalogCard(category.name, category.description, isCategory = true) {
+                    onCategoryClick(category.id)
                 }
             }
         }
