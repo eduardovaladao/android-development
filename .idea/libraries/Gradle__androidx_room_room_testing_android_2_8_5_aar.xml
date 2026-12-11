@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.room:room-testing-android:2.8.5@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/42513b5fe35a446b1b54004d347026c1/transformed/room-testing/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/42513b5fe35a446b1b54004d347026c1/transformed/room-testing/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.room/room-testing-android/2.8.5/bb06b77d17b6cca461847442a11149afd6947b41/room-testing-android-2.8.5-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

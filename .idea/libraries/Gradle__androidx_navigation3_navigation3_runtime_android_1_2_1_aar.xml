@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.navigation3:navigation3-runtime-android:1.2.1@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/a4940c842702194311d810da6f0e1c62/transformed/navigation3-runtime/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/a4940c842702194311d810da6f0e1c62/transformed/navigation3-runtime/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/a4940c842702194311d810da6f0e1c62/transformed/navigation3-runtime/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.navigation3/navigation3-runtime-android/1.2.1/8bebfafc0d276c18f565484f1dced5f5063e7684/navigation3-runtime-android-1.2.1-sources.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.navigation3/navigation3-runtime-android/1.2.1/c87e32a5d9241ece014f07549a93689e7c90e940/navigation3-runtime-1.2.1-samples-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

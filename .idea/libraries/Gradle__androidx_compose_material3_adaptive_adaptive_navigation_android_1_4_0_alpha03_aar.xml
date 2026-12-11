@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.compose.material3.adaptive:adaptive-navigation-android:1.4.0-alpha03@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/8bcb7412287f62a26f00e90e49758f30/transformed/adaptive-navigation/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/8bcb7412287f62a26f00e90e49758f30/transformed/adaptive-navigation/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.compose.material3.adaptive/adaptive-navigation-android/1.4.0-alpha03/4bd84d2ab0b235e66d16ca9f44c1c571858fb455/adaptive-navigation-android-1.4.0-alpha03-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

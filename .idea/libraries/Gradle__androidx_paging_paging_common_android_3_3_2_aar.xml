@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.paging:paging-common-android:3.3.2@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/39122a192a786b30c3ded231779ab7e8/transformed/paging-common-release/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/39122a192a786b30c3ded231779ab7e8/transformed/paging-common-release/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/39122a192a786b30c3ded231779ab7e8/transformed/paging-common-release/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.paging/paging-common-android/3.3.2/a13a2485c5e31e722be605a817609b3d97c4660c/paging-common-android-3.3.2-sources.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.paging/paging-common-android/3.3.2/a577b372155d466531746351cd9d1dfb4812d0d5/paging-common-3.3.2-samples-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
