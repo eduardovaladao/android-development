@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.androiddevelopment.app.presentation.navigation.AppNavigation
 import com.androiddevelopment.app.presentation.viewmodel.LoginViewModel
 import com.androiddevelopment.app.presentation.viewmodel.CatalogViewModel
+import com.androiddevelopment.app.presentation.viewmodel.EvaluationViewModel
 import com.androiddevelopment.app.ui.theme.AndroidappTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -23,6 +24,8 @@ class MainActivity : ComponentActivity() {
 
     private val loginViewModel: LoginViewModel by viewModels()
     private val catalogViewModel: CatalogViewModel by viewModels()
+
+    private val evaluationViewModel: EvaluationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +36,7 @@ class MainActivity : ComponentActivity() {
                     AppNavigation(
                         loginViewModel = loginViewModel,
                         catalogViewModel = catalogViewModel,
+                        evaluationViewModel = evaluationViewModel,
                         modifier = Modifier.padding(innerPadding),
                     )
                 }

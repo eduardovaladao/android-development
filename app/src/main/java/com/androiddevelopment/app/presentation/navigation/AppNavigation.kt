@@ -31,6 +31,7 @@ import com.androiddevelopment.app.presentation.ui.screens.products.ProductListSc
 import com.androiddevelopment.app.presentation.viewmodel.AuthUiState
 import com.androiddevelopment.app.presentation.viewmodel.CatalogUiState
 import com.androiddevelopment.app.presentation.viewmodel.CatalogViewModel
+import com.androiddevelopment.app.presentation.viewmodel.EvaluationViewModel
 import com.androiddevelopment.app.presentation.viewmodel.LoginViewModel
 import com.androiddevelopment.app.ui.theme.AndroidappTheme
 
@@ -38,6 +39,7 @@ import com.androiddevelopment.app.ui.theme.AndroidappTheme
 fun AppNavigation(
     loginViewModel: LoginViewModel,
     catalogViewModel: CatalogViewModel,
+    evaluationViewModel: EvaluationViewModel,
     modifier: Modifier = Modifier,
 ) {
     val backStack = rememberNavBackStack(EntryKey)
@@ -47,9 +49,11 @@ fun AppNavigation(
     var visitorName by rememberSaveable { mutableStateOf<String?>(null) }
     var appearance by rememberSaveable { mutableStateOf(Appearance.System) }
 
-    var judgments by rememberSaveable { mutableStateOf(arrayListOf<Int>()) }
-    var values by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
-    var demoRc by rememberSaveable { mutableStateOf<Double?>(null) }
+    val judgments by evaluationViewModel.judgments.collectAsStateWithLifecycle()
+    val values by evaluationViewModel.values.collectAsStateWithLifecycle()
+    val rc by evaluationViewModel.rc.collectAsStateWithLifecycle()
+    val ranking by evaluationViewModel.ranking.collectAsStateWithLifecycle()
+    val processingState by evaluationViewModel.processingState.collectAsStateWithLifecycle()
 
     val catalogState by catalogViewModel.uiState.collectAsStateWithLifecycle()
     val categories = (catalogState as? CatalogUiState.Success)?.categories ?: emptyList()
@@ -60,12 +64,6 @@ fun AppNavigation(
 
     fun back(from: NavKey) {
         if (backStack.lastOrNull() == from && backStack.size > 1) backStack.removeLastOrNull()
-    }
-
-    fun resetEvaluation() {
-        judgments = arrayListOf()
-        values = arrayListOf()
-        demoRc = null
     }
 
     LaunchedEffect(currentUser) {
@@ -156,7 +154,13 @@ fun AppNavigation(
                         }
                     }
                     entry<SettingsKey> {
-                        SettingsScreen(visitorName, appearance, { appearance = it }, { back(SettingsKey) })
+                        SettingsScreen(
+                            nickname = visitorName,
+                            appearance = appearance,
+                            onAppearance = { appearance = it },
+                            onLogout = { loginViewModel.logout()},
+                            onBack = { back(SettingsKey) }
+                        )
                     }
                     entry<ProductListKey> { key ->
                         val category = categories.find { it.id == key.categoryId }
@@ -169,9 +173,12 @@ fun AppNavigation(
                             onCompare = {
                                 if (backStack.lastOrNull() == key && category != null) {
                                     val criteria = category.criteria
-                                    resetEvaluation()
-                                    judgments = ArrayList(List(criterionPairs(criteria).size) { 0 })
-                                    values = ArrayList(List(category.products.size * criteria.size) { "" })
+                                    val products = category.products
+                                    evaluationViewModel.reset()
+                                    evaluationViewModel.initEvaluation(
+                                        numPairs = criterionPairs(criteria).size,
+                                        numCells = products.size * criteria.size
+                                    )
                                     push(key, EvaluationKey(category.id, EvaluationStep.Criteria))
                                 }
                             },
@@ -194,19 +201,15 @@ fun AppNavigation(
                                 EvaluationStep.Criteria -> CriteriaScreen(
                                     criteria = criteria,
                                     judgments = judgments,
-                                    rc = demoRc,
-                                    demo = true,
-                                    onJudgment = { index, value ->
-                                        if (judgments[index] != value) {
-                                            judgments = ArrayList(judgments).apply { set(index, value) }
-                                            demoRc = null
-                                        }
+                                    rc = rc,
+                                    demo = false,
+                                    onJudgment = evaluationViewModel::updateJudgment,
+                                    onValidate = {
+                                        evaluationViewModel.validateAhpConsistency(criteria.size)
                                     },
-                                    onValidate = null,
-                                    onDemoConsistency = { demoRc = it },
+                                    onDemoConsistency = evaluationViewModel::setDemoRc,
                                     onDemoEqual = {
-                                        judgments = ArrayList(List(criterionPairs(criteria).size) { 1 })
-                                        demoRc = null
+                                        evaluationViewModel.fillDemoEqualJudgments(criterionPairs(criteria).size)
                                     },
                                     onContinue = { push(key, key.copy(step = EvaluationStep.Values)) },
                                     onBack = onBack,
@@ -215,11 +218,9 @@ fun AppNavigation(
                                     products = products,
                                     criteria = criteria,
                                     values = values,
-                                    onValue = { index, value ->
-                                        values = ArrayList(values).apply { set(index, value) }
-                                    },
+                                    onValue = evaluationViewModel::updateValue,
                                     onFillDemo = {
-                                        values = ArrayList(List(products.size * criteria.size) { (it + 1).toString() })
+                                        evaluationViewModel.fillDemoValues(products.size * criteria.size)
                                     },
                                     onReview = { push(key, key.copy(step = EvaluationStep.Review)) },
                                     onBack = onBack,
@@ -228,11 +229,18 @@ fun AppNavigation(
                                     products = products,
                                     criteria = criteria,
                                     values = values,
-                                    rc = demoRc,
+                                    rc = rc,
                                     judgments = judgments,
-                                    state = ProcessingState.Idle,
-                                    onProcess = null,
-                                    onDemoRanking = { push(key, key.copy(step = EvaluationStep.Ranking)) },
+                                    state = processingState,
+                                    onProcess = {
+                                        evaluationViewModel.calculateTopsis(products, criteria, visitorName) {
+                                            push(key, key.copy(step = EvaluationStep.Ranking))
+                                        }
+                                    },
+                                    onDemoRanking = {
+                                        evaluationViewModel.setDemoRanking(products)
+                                        push(key, key.copy(step = EvaluationStep.Ranking))
+                                    },
                                     onEditCriteria = {
                                         if (backStack.lastOrNull() == key) {
                                             back(key)
@@ -242,15 +250,15 @@ fun AppNavigation(
                                     onBack = onBack,
                                 )
                                 EvaluationStep.Ranking -> RankingScreen(
-                                    ranking = demoRanking(products),
-                                    demo = true,
+                                    ranking = ranking,
+                                    demo = false,
                                     onExport = null,
                                     onNewEvaluation = {
+                                        evaluationViewModel.reset()
                                         if (backStack.lastOrNull() == key) {
                                             while (backStack.lastOrNull() is EvaluationKey) {
                                                 backStack.removeLastOrNull()
                                             }
-                                            resetEvaluation()
                                         }
                                     },
                                     onBack = onBack,

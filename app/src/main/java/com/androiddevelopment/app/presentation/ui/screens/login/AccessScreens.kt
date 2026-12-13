@@ -18,6 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.androiddevelopment.app.presentation.ui.screens.ScreenContent
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import com.androiddevelopment.app.R
 
 @Composable
 internal fun EntryScreen(
@@ -30,6 +37,21 @@ internal fun EntryScreen(
         highlightTitle = true,
         supportingText = "Compare produtos a partir dos critérios que importam para você.",
     ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.4f),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.app_icon),
+                contentDescription = "Logo do aplicativo.",
+                modifier = Modifier
+                    .fillMaxWidth(),
+                contentScale = ContentScale.Fit
+            )
+        }
+
         if (loading) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
             Text("Aguarde…")
@@ -53,6 +75,21 @@ internal fun AccountScreen(
     var password by rememberSaveable { mutableStateOf("") }
 
     ScreenContent(if (register) "Criar conta" else "Entrar com conta", onBack, highlightTitle = true) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.4f),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.app_icon),
+                contentDescription = "Logo do aplicativo.",
+                modifier = Modifier
+                    .fillMaxWidth(),
+                contentScale = ContentScale.Fit
+            )
+        }
+
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },

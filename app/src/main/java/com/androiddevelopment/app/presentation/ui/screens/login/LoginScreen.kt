@@ -1,5 +1,8 @@
 package com.androiddevelopment.app.presentation.ui.screens.login
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
@@ -12,8 +15,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.androiddevelopment.app.R
 import com.androiddevelopment.app.presentation.ui.screens.ScreenContent
 import com.androiddevelopment.app.presentation.viewmodel.AuthUiState
 import com.androiddevelopment.app.presentation.viewmodel.LoginViewModel
@@ -44,6 +51,21 @@ fun LoginScreen(
         supportingText = "Escolha um apelido (opcional) para começar.",
         modifier = modifier,
     ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.4f),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.app_icon),
+                contentDescription = "Logo do aplicativo.",
+                modifier = Modifier
+                    .fillMaxWidth(),
+                contentScale = ContentScale.Fit
+            )
+        }
+
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,

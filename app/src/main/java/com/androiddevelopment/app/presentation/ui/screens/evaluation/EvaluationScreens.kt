@@ -17,14 +17,14 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.androiddevelopment.app.domain.model.Criterion
 
-internal data class RankedProduct(
+data class RankedProduct(
     val name: String,
     val coefficient: Double?,
     val distancePlus: Double?,
     val distanceMinus: Double?,
 )
 
-internal sealed interface ProcessingState {
+sealed interface ProcessingState {
     data object Idle : ProcessingState
     data object Loading : ProcessingState
     data class Error(val message: String) : ProcessingState
