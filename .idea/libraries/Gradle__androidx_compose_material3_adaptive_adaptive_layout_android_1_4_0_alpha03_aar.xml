@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.compose.material3.adaptive:adaptive-layout-android:1.4.0-alpha03@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/4a0bab6f520a216d6be49968ea356b99/transformed/adaptive-layout/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/4a0bab6f520a216d6be49968ea356b99/transformed/adaptive-layout/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/4a0bab6f520a216d6be49968ea356b99/transformed/adaptive-layout/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.compose.material3.adaptive/adaptive-layout-android/1.4.0-alpha03/7a0e2ab6d994a2d72d2a54ad41b629fb4f757b4/adaptive-layout-android-1.4.0-alpha03-sources.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.compose.material3.adaptive/adaptive-layout-android/1.4.0-alpha03/b4564619a0f12518a25bb4bb0301e20b1200498a/adaptive-layout-1.4.0-alpha03-samples-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

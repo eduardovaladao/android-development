@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: com.google.dagger:hilt-android:2.60.1@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/8eb2f5a01cd16d8cdf51ca2a6a0a5a30/transformed/hilt-android-2.60.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/8eb2f5a01cd16d8cdf51ca2a6a0a5a30/transformed/hilt-android-2.60.1/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.google.dagger/hilt-android/2.60.1/9060d9cfc26649220b50196aa4df2f9b422701cd/hilt-android-2.60.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.google.dagger/hilt-android/2.60.1/3b9e19a6468dac144a54c5788e9ac7b6944dd551/hilt-android-2.60.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
