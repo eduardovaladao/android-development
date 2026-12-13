@@ -2,62 +2,90 @@ package com.androiddevelopment.app.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.androiddevelopment.app.domain.model.VisitorUser
-import com.androiddevelopment.app.domain.usecase.GetVisitorUserUseCase
-import com.androiddevelopment.app.domain.usecase.InsertVisitorUserUseCase
+import com.androiddevelopment.app.domain.model.AuthUser
+import com.androiddevelopment.app.domain.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-sealed interface VisitorUserUiState {
-    data object Idle : VisitorUserUiState
-    data object Loading : VisitorUserUiState
-    data class Success(val visitorUser: VisitorUser?) : VisitorUserUiState
-    data class Error(val message: String) : VisitorUserUiState
+sealed interface AuthUiState {
+    data object Idle : AuthUiState
+    data object Loading : AuthUiState
+    data class Success(val user: AuthUser) : AuthUiState
+    data class Error(val message: String) : AuthUiState
 }
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    // VIEWMODEL NÃO USA REPOSITORY (nesse caso)
-    private val getVisitorUserUseCase: GetVisitorUserUseCase,
-    private val insertVisitorUserUseCase: InsertVisitorUserUseCase
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow<VisitorUserUiState>(VisitorUserUiState.Idle)
-    // a linha de cima serve para dar valor inicial ao "Fluxo de Estados"
-    // e sim, é, o "ViewModel" uma state machine...
-    val uiState: StateFlow<VisitorUserUiState> = _uiState.asStateFlow()
 
-    fun loadVisitor(nickname: String) {
-        if (nickname.isBlank()) {
-            _uiState.value = VisitorUserUiState.Error("Apelido não encontrado")
+    /**
+     * Estado de autenticação real (fonte da verdade para a navegação).
+     * null = não autenticado. O 5s evita piscar a tela em rotações.
+     */
+    val currentUser: StateFlow<AuthUser?> = authRepository.currentUserFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _uiState = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
+    val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
+
+    fun login(email: String, password: String) {
+        if (email.isBlank() || password.isBlank()) {
+            _uiState.value = AuthUiState.Error("Preencha e-mail e senha")
             return
         }
-
         viewModelScope.launch {
-            _uiState.value = VisitorUserUiState.Loading
-            try {
-                val visitorUser = getVisitorUserUseCase(nickname)
-                _uiState.value = VisitorUserUiState.Success(visitorUser)
-            } catch(e: Exception) {
-                _uiState.value = VisitorUserUiState.Error(e.localizedMessage ?: "Erro desconhecido.")
-            }
+            _uiState.value = AuthUiState.Loading
+            authRepository.signIn(email.trim(), password)
+                .onSuccess { _uiState.value = AuthUiState.Success(it) }
+                .onFailure { _uiState.value = AuthUiState.Error(it.message ?: "Erro desconhecido") }
         }
     }
 
-    fun signInVisitor(visitorUser: VisitorUser) {
-        viewModelScope.launch {
-            _uiState.value = VisitorUserUiState.Loading
-            try {
-                insertVisitorUserUseCase(visitorUser)
-                _uiState.value = VisitorUserUiState.Success(visitorUser)
-            } catch (e: Exception) {
-                _uiState.value = VisitorUserUiState.Error(e.localizedMessage ?: "Erro desconhecido.")
-            }
+    fun register(email: String, password: String) {
+        if (email.isBlank() || password.isBlank()) {
+            _uiState.value = AuthUiState.Error("Preencha e-mail e senha")
+            return
         }
+        if (password.length < 6) {
+            _uiState.value = AuthUiState.Error("Senha deve ter no mínimo 6 caracteres")
+            return
+        }
+        viewModelScope.launch {
+            _uiState.value = AuthUiState.Loading
+            authRepository.signUp(email.trim(), password)
+                .onSuccess { _uiState.value = AuthUiState.Success(it) }
+                .onFailure { _uiState.value = AuthUiState.Error(it.message ?: "Erro desconhecido") }
+        }
+    }
 
+    fun loginAsGuest(nickname: String? = null) {
+        viewModelScope.launch {
+            _uiState.value = AuthUiState.Loading
+            authRepository.signInAsGuest(nickname)
+                .onSuccess { _uiState.value = AuthUiState.Success(it) }
+                .onFailure { _uiState.value = AuthUiState.Error(it.message ?: "Erro desconhecido") }
+        }
+    }
+
+    fun logout() {
+        viewModelScope.launch {
+            authRepository.signOut()
+            _uiState.value = AuthUiState.Idle
+        }
+    }
+
+    fun clearError() {
+        if (_uiState.value is AuthUiState.Error) _uiState.value = AuthUiState.Idle
+    }
+
+    fun resetUiState() {
+        _uiState.value = AuthUiState.Idle
     }
 }

@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.room:room-paging-android:2.8.5@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/08cb22bef72a140ebd79db0478eb9780/transformed/room-paging/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/08cb22bef72a140ebd79db0478eb9780/transformed/room-paging/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.room/room-paging-android/2.8.5/92f74a5690bbb7488f3572ea6346cd9966035516/room-paging-android-2.8.5-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

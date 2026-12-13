@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: androidx.compose.material3.adaptive:adaptive-android:1.4.0-alpha03@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="file://$USER_HOME$/.gradle/caches/9.6.0/transforms/ef3011e5c1006ee6f77c7aedba7bdf13/transformed/adaptive/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/9.6.0/transforms/ef3011e5c1006ee6f77c7aedba7bdf13/transformed/adaptive/jars/classes.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/androidx.compose.material3.adaptive/adaptive-android/1.4.0-alpha03/95b00e4458516ec4cdfb424baf573515cbc8a0a4/adaptive-android-1.4.0-alpha03-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

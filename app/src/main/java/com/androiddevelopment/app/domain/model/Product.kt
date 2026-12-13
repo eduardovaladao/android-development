@@ -1,7 +1,7 @@
 package com.androiddevelopment.app.domain.model
 
 data class Product(
-    val id: Int,
+    val id: String,
     val name: String,
     val manufacturer: String,
     val model: String,

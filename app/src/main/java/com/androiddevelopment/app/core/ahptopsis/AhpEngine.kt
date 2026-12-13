@@ -1,10 +1,11 @@
 
 package com.androiddevelopment.app.core.ahptopsis
 
+import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.math.pow
 
-class AhpEngine {
+class AhpEngine @Inject constructor() {
 
     // Tabela de índices aleatórios de Saaty
     private val tabelaRI = mapOf(

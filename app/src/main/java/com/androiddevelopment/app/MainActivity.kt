@@ -12,8 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.androiddevelopment.app.presentation.navigation.AppNavigation
 import com.androiddevelopment.app.presentation.viewmodel.LoginViewModel
-import com.androiddevelopment.app.ui.screens.login.LoginScreen
+import com.androiddevelopment.app.presentation.viewmodel.CatalogViewModel
+import com.androiddevelopment.app.presentation.viewmodel.EvaluationViewModel
 import com.androiddevelopment.app.ui.theme.AndroidappTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -21,6 +23,9 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val loginViewModel: LoginViewModel by viewModels()
+    private val catalogViewModel: CatalogViewModel by viewModels()
+
+    private val evaluationViewModel: EvaluationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,9 +33,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             AndroidappTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LoginScreen(
+                    AppNavigation(
+                        loginViewModel = loginViewModel,
+                        catalogViewModel = catalogViewModel,
+                        evaluationViewModel = evaluationViewModel,
                         modifier = Modifier.padding(innerPadding),
-                        viewModel = loginViewModel
                     )
                 }
             }

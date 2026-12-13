@@ -6,11 +6,12 @@ import com.androiddevelopment.app.domain.model.Product
 import com.androiddevelopment.app.domain.model.Criterion
 import com.androiddevelopment.app.domain.model.TipoCriterio
 import com.androiddevelopment.app.domain.model.DecisionResult
+import javax.inject.Inject
 import kotlin.math.sqrt
 import kotlin.math.pow
 import kotlin.math.abs
 
-class TopsisEngine {
+class TopsisEngine @Inject constructor() {
 
     fun calcularRanking(
         produtos: List<Product>,
@@ -150,8 +151,9 @@ class TopsisEngine {
 
             val maior = coluna.maxOrNull()!!
             val menor = coluna.minOrNull()!!
+            val isBenefit = criterios[j].type.equals("BENEFIT", ignoreCase = true)
 
-            if (criterios[j].type == TipoCriterio.BENEFICIO) {
+            if (isBenefit) {
 
                 idealPositiva[j] = maior
                 idealNegativa[j] = menor
